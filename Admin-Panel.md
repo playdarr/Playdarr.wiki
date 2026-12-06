@@ -2,7 +2,30 @@
 
 Open it from the **Admin** button in the lobby header, or go straight to `/admin`. Anyone who isn't the server owner is redirected to the lobby (and API calls get `403 Server owner only`).
 
-The page has four sections. Everything refreshes live or on a timer, so you can leave it open.
+The page has seven sections, and there's a separate [Settings page](Settings-Page). Everything refreshes live or on a timer, so you can leave it open.
+
+## Server health
+
+A live operational snapshot (refreshes every 5 seconds, with a manual *Refresh* button):
+
+- **Rooms & Viewers** — open rooms, total viewers, buffering count, and active sockets;
+- **Live TV Tuners** — active channels vs. `LIVETV_MAX_ROOMS`, plus source (`HDHR` / `Plex DVR`) and GPU encoder status (`VAAPI` vs. `x264`). Shows `Plex only` when connected to Jellyfin or Emby;
+- **DVR Disk** — total disk space used by rolling Live TV buffers across open rooms (`Plex only` on Jellyfin/Emby);
+- **Plex / Jellyfin / Emby Transcodes** — active media transcode sessions and cached manifests;
+- **Server** — process uptime, RSS memory, Playdarr version, and Node version;
+- **Per-room breakdown** — encoder badge, DVR duration/size, and per-viewer sync drift / buffering chips for active rooms.
+
+## Custom emojis & reactions
+
+Server-wide emojis managed by the owner and immediately pushed live to every open room:
+
+| Control | What it does |
+|---|---|
+| *+ Add emoji* | Upload an image (PNG, JPEG, WebP or GIF, up to 2 MB — resized to 128×128 WebP, animated GIF/WebP kept, SVG refused) or add a Unicode emoji with a `:shortcode:` name |
+| *★ Reaction* / *☆ Chat only* | Toggles whether the emoji also appears in the video reaction bar and chat reaction picker (all custom emojis work inline in chat via `:name:`, autocomplete, and the chat `☺` picker) |
+| *Delete* | Removes the emoji and deletes its stored WebP file |
+
+Up to 60 custom emojis are supported alongside the 6 built-in reactions.
 
 ## Webhooks
 
@@ -26,14 +49,18 @@ Every open room, updated in real time:
 - each viewer as a chip. Click the **✕** on a chip to **kick and block** that person from the room (not shown for the host or other admins);
 - *Open* jumps into the room; *Close room* ends it for everyone.
 
+## Always-on rooms
+
+Rooms you pin open so they exist with nobody in them (a standing Live TV channel, a drop-in movie room). Add one with *+ Add room*; each row shows whether it's empty or who's hosting, with *Open*, *Copy link* and *Remove*. Live TV ones tune only when someone arrives. Full details: [Always-On Rooms](Always-On-Rooms).
+
 ## People
 
-Every **Plex account** that has signed in:
+Every **media server account** (Plex, Jellyfin, or Emby) that has signed in:
 
-- avatar, nickname (or Plex name if they never set one), a green dot if they're connected right now;
+- avatar, nickname (or account name if they never set one), a green dot if they're connected right now;
 - last seen, sign-in count, first-seen date;
 - search box to filter by name or nickname;
-- *Reset nickname* appears when someone has set one. See [Moderation](Moderation#nicknames).
+- *Rename* sets someone's nickname (applies at once); *Reset nickname* appears when someone has set one. See [Moderation](Moderation#nicknames).
 
 Guests are not listed: each invite gives them a throwaway identity.
 
@@ -46,8 +73,12 @@ Every upcoming watch night:
 
 See [Scheduling and Recurring Nights](Scheduling-and-Recurring-Nights).
 
+## Settings page
+
+**Admin → Settings** (`/admin/settings`) lets you change the server's configuration without editing `.env`. See [Settings Page](Settings-Page) for how it works.
+
 ## What isn't here (yet)
 
 - Editing a scheduled night's time (cancel and recreate it).
 - Banning someone from *all* rooms, or from the app. Blocks are per room and last until the room closes.
-- Managing the Plex server itself. That's what Plex is for.
+- Managing the underlying Plex, Jellyfin, or Emby server itself. That's what your media server's own dashboard is for.
